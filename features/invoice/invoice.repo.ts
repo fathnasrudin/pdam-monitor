@@ -116,6 +116,13 @@ export async function findInvoices(props?: {
 export async function findInvoiceById(paymentId: string): Promise<Invoice> {
   const invoiceDB = await prisma.invoice.findUniqueOrThrow({
     where: { id: paymentId },
+    include: {
+      user: {
+        select: {
+          username: true,
+        },
+      },
+    },
   });
 
   return transformInvoiceToObject(invoiceDB);
