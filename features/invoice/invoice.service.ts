@@ -104,3 +104,10 @@ export async function updateInvoiceForAlloc(
 
   return prisma.invoice.update({ where: { id: invoice.id }, data: data });
 }
+
+export async function getInvoicesByUserId({ userId }: { userId: string }) {
+  return getInvoices({ userId });
+}
+
+const invoiceService = { getInvoicesByUserId };
+export default invoiceService;

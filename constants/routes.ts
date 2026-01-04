@@ -5,7 +5,15 @@ export const ROUTES = {
     },
   },
   invoices: {
-    path: "/me/invoices",
+    detail: {
+      buildPath: ({
+        invoiceId,
+        userId,
+      }: {
+        invoiceId: string;
+        userId: string;
+      }) => `/dashboard/customers/${userId}/invoices/${invoiceId}`,
+    },
   },
   payments: {
     add: {
@@ -23,6 +31,9 @@ export const ROUTES = {
   customers: {
     list: {
       path: "/dashboard/customers",
+    },
+    detail: {
+      buildPath: (userId: string) => `/dashboard/customers/${userId}`,
     },
   },
 };
