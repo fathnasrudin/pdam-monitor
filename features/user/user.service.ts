@@ -98,6 +98,16 @@ export const getUsersByBillingPeriod = async (
   return users;
 };
 
+export const getUserById = async (userId: string): Promise<UserSafe> => {
+  const user = (await prisma.user.findFirst({
+    where: { id: userId, role: "USER" },
+    omit: { password: true },
+  })) satisfies UserSafe | null;
+
+  if (!user) throw new Error(`User with id: ${userId} not found!`);
+  return user;
+};
+
 export const getCustomers = async (): Promise<UserSafe[]> => {
   const users = (await prisma.user.findMany({
     where: { role: "USER" },
@@ -105,3 +115,6 @@ export const getCustomers = async (): Promise<UserSafe[]> => {
   })) satisfies UserSafe[];
   return users;
 };
+
+const userService = { getUserById };
+export default userService;

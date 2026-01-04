@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
 import { useGetInvoices } from "@/features/invoice/invoice.hook";
 import useGetReadings from "@/features/meter/hooks/readings.hook";
@@ -30,6 +31,16 @@ export default function DashboardPage() {
         <div>Total Invoice: {getInvoices.data?.length}</div>
         <div>Total Reading: {getReadings.data?.length}</div>
         <div>Total Payment: {getPayments.data?.length}</div>
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <Link href={ROUTES.meter.add.path}>
+          <Button>Tambah Catatan Meteran</Button>
+        </Link>
+
+        <Link href={ROUTES.customers.list.path}>
+          <Button>Lihat Daftar Pengguna</Button>
+        </Link>
       </div>
     </div>
   );

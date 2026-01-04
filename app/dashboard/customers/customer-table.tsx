@@ -9,26 +9,30 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { ROUTES } from "@/constants/routes";
 import { getCustomers } from "@/features/user/user.service";
-import { sleep } from "@/lib/utils";
+import Link from "next/link";
 
 export async function CustomerTable() {
-  await sleep(3000);
   const users = await getCustomers();
   return (
     <Table>
       <TableCaption>Daftar Pengguna Air Sumur.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[100px]">Id</TableHead>
-          <TableHead>username</TableHead>
+          <TableHead className="w-[100px]">Username</TableHead>
+          <TableHead>Id</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {users.map((user) => (
           <TableRow key={user.id}>
+            <TableCell>
+              <Link href={ROUTES.customers.detail.buildPath(user.id)}>
+                {user.username}
+              </Link>
+            </TableCell>
             <TableCell className="font-medium">{user.id}</TableCell>
-            <TableCell>{user.username}</TableCell>
           </TableRow>
         ))}
       </TableBody>
