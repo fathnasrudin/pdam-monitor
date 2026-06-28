@@ -41,10 +41,23 @@ const MONTH_NAMES = [
   "Desember",
 ];
 
+const getAvailableYears = () => {
+  let initialYear = 2023;
+  const currentYear = new Date().getFullYear();
+  const yearlist = [];
+
+  while (initialYear <= currentYear) {
+    yearlist.push(`${initialYear}`);
+    initialYear += 1;
+  }
+  return yearlist;
+};
+
 export function MeterTable() {
-  const [year, setYear] = useState("2025");
+  const currentYear = new Date().getFullYear();
+  const [year, setYear] = useState(currentYear + "");
   const { data, isLoading } = useGetReadings();
-  const availableYears = [2023, 2024, 2025];
+  const availableYears = getAvailableYears();
 
   return (
     <div className="p-2">
@@ -98,7 +111,7 @@ export function MeterTable() {
                       );
                     })}
                   </TableRow>
-                )
+                ),
               )}
             </TableBody>
           </Table>
